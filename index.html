@@ -2527,9 +2527,15 @@ window.mojiHTML=mojiHTML;
 #app-sch .ag-rpanel .ag-ctl>b{font-size:17px}
 #app-sch .ag-rpanel .ag-ctl>.sub{display:inline-block;background:var(--sf);border-radius:999px;padding:5px 14px;line-height:1.6}
 #app-sch .ag-rpanel .ag-ctl>.ag-rmeta{align-self:flex-end;background:none;padding:0;margin:0}
-#app-sch .ag-rrow{align-items:center}
-#app-sch .ag-rrow .ag-sel{flex:0 1 340px;min-width:200px;max-width:100%;background:#fff;color:#1c2619;border:1px solid color-mix(in srgb,#7fb069 38%,var(--sf));border-radius:12px;padding:9px 14px;font-size:15px;font-family:inherit}
-#app-sch .ag-rrow .ag-rlabel{align-self:center}
+#app-sch .ag-rrow .ag-sel{flex:none;width:min(340px,100%);max-width:100%;background:#fff;color:#1c2619;border:1px solid color-mix(in srgb,#7fb069 38%,var(--sf));border-radius:12px;padding:9px 14px;font-size:16px;font-family:inherit;height:auto}
+#app-sch .ag-rrow[data-sel] .ag-rlabel{padding-top:12px}
+@media(max-width:640px){
+#sview{padding-left:12px!important;padding-right:12px!important}
+#app-sch .ag-wrap{padding-left:4px!important;padding-right:4px!important}
+#app-sch .ag-rrow .ag-sel{width:100%}
+#app-sch .ag-rpanel .ag-ctl>.sub{border-radius:16px;padding:8px 14px}
+#app-sch .ag-rpanel .ag-ctl>.ag-rmeta{align-self:flex-start}
+}
 </style>
 <script>
 /* 公開版: ステージ・ブキの選択肢が多い行はドロップダウンにする / タブ順の整理 / 背景画像(bg.jpg があれば) */
