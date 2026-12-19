@@ -8,7 +8,7 @@
 <script>
 /* テーマ(配色/モード)を描画前に反映してチラつきを防ぐ */
 (function(){var t={};try{t=JSON.parse(localStorage.getItem('splatoon-tool-theme')||'{}')||{}}catch(e){}
-var r=document.documentElement,m=t.mode||'auto';r.dataset.pal=t.pal||'ink';
+var r=document.documentElement,m=t.mode||'auto';r.dataset.pal=t.pal||'matcha';
 r.dataset.dark=(m==='dark'||(m==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches))?'1':'0'})();
 </script>
 <script>
@@ -977,7 +977,7 @@ dialog#xmv[open]{display:flex;flex-direction:column}
 </div>
 <nav class="top" id="top" aria-label="メニュー"><button data-t="sch" class="on"><span class="ti">📖</span><span class="tl">攻略</span></button><div class="sdt" id="sdt" role="button" tabindex="0" aria-expanded="true" aria-controls="top" aria-label="サイドバーを折りたたむ" title="サイドバーを折りたたむ"><span class="ti" aria-hidden="true">«</span><span class="tl">折りたたむ</span></div></nav>
 <div class="app on" id="app-sch">
-<div class="subtabs" id="ssub"><button class="on" data-v="rule">📖 ルール攻略</button><button data-v="wep">🔫 ブキ種別攻略</button><button data-v="area">📍 エリア攻略</button><button data-v="rules">📚 ルール別攻略</button></div>
+<div class="subtabs" id="ssub"><button data-v="rules">📚 ルール別攻略</button></div>
 <main id="sview"></main>
 </div>
 
@@ -1024,7 +1024,7 @@ var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){r
 var URL_S='https://splatoon3.ink/data/schedules.json',URL_L='https://splatoon3.ink/data/locale/ja-JP.json',CK='splacol_sched_v1';
 var RJA={'Splat Zones':'ガチエリア','Tower Control':'ガチヤグラ','Rainmaker':'ガチホコバトル','Clam Blitz':'ガチアサリ','Turf War':'ナワバリバトル'};
 var RULE_IDX={'ガチエリア':0,'ガチヤグラ':1,'ガチホコバトル':2,'ガチアサリ':3};
-var S={d:null,loc:{stages:{},rules:{},weapons:{},events:{},bosses:{}},at:0,err:'',day:'*',view:'rule',busy:false,ver:0};
+var S={d:null,loc:{stages:{},rules:{},weapons:{},events:{},bosses:{}},at:0,err:'',day:'*',view:'buki',busy:false,ver:0};
 var AK='splacol_sched_auto',AUTO=15;
 try{var av=localStorage.getItem(AK);if(av!==null&&!isNaN(+av))AUTO=+av}catch(e){}
 
@@ -1401,7 +1401,7 @@ SP.onTab.sch=function(){if(S.view==='sch')load(false)};
   PALS=[['ink','インク',['#121830','#c8f03c','#3a47e8']],['orange','ナワバリ',['#0f1a3d','#ff7a1a','#2457f5']],['mint','ミント',['#0e2a2c','#3fe0c2','#0a7f86']],
         ['berry','ベリー',['#2a1245','#ff5fa8','#7a2ff0']],['sun','サンライズ',['#2a1d0e','#ffcb2e','#b4530a']],['mono','モノクロ',['#111111','#f2f2f2','#444444']],['sakura','さくら',['#ffdfeb','#ffb3cf','#c2336f']],['sora','そら',['#d5e8fb','#a8d4ff','#2a68c0']],['matcha','まっちゃ',['#dbeeca','#bfe6a0','#3b7f28']],['lavender','ラベンダー',['#e3daf9','#cdb8ff','#6f45d0']],['peach','ピーチ',['#fde5ca','#ffd29a','#b05a12']]],
   MODES=[['auto','自動','🌓'],['light','ライト','☀️'],['dark','ダーク','🌙']],
-  S={mode:'auto',pal:'ink'},g=function(i){return document.getElementById(i)};
+  S={mode:'auto',pal:'matcha'},g=function(i){return document.getElementById(i)};
   try{var j=JSON.parse(localStorage.getItem(K)||'{}')||{};
     if(MODES.some(function(m){return m[0]===j.mode}))S.mode=j.mode;
     if(PALS.some(function(p){return p[0]===j.pal}))S.pal=j.pal}catch(e){}
@@ -1589,7 +1589,7 @@ window.trFmt=function(t){
 function src(f){var k=String(f||'');return (window.AG_IMAGES&&window.AG_IMAGES[k])||AG.base+k}
 function fig(f,cap){return '<figure class="ag-fig"><img loading="lazy" src="'+esc(src(f))+'" alt="'+esc(cap||'')+'" onerror="this.parentNode.classList.add(\'ag-miss\')">'+(cap?'<figcaption>'+esc(cap)+'</figcaption>':'')+'</figure>'}
 function ctl(){
-  return '<div class="ag-ctl"><b>全部入り</b><span class="sub">元画像30枚を含む全2709枚を掲載しています。ヤグラ／ホコ／アサリ／共通は「📚 ルール別攻略」サブタブに分けてあります。</span></div>'}
+  return '<div class="ag-ctl"><b>全部入り</b><span class="sub">元画像30枚を含む全2709枚をこのHTML内に埋め込み済みです。ヤグラ／ホコ／アサリ／共通は「📚 ルール別攻略」サブタブに分けてあります。</span></div>'}
 function render(){
   var h='<div class="ag-wrap" data-ag-view="area"><h3 style="margin:2px 0 10px">📍 ガチエリア攻略</h3>'+ctl();
   if(!AG.data||!AG.data.stages||!AG.data.stages.length){
@@ -2515,6 +2515,43 @@ document.addEventListener('click',function(e){
   }
 });
 window.mojiHTML=mojiHTML;
+})();
+</script>
+<style>
+/* ===== 公開版の見た目調整 ===== */
+[data-bk-ofuro],[data-wg-ofuro]{display:none!important}
+#app-sch .ag-pages button,#app-sch .ag-stages button{background:transparent;font-weight:400;border-color:color-mix(in srgb,#7fb069 38%,var(--sf))}
+#app-sch .ag-pages button.on,#app-sch .ag-stages button.on,#ssub button.on{background:#b8e62e;border-color:#b8e62e;color:#1c2619;font-weight:800}
+#ssub button{background:var(--sf)}
+#app-sch .ag-rpanel .ag-ctl{flex-direction:column;align-items:flex-start;gap:8px}
+#app-sch .ag-rpanel .ag-ctl>b{font-size:17px}
+#app-sch .ag-rpanel .ag-ctl>.sub{display:inline-block;background:var(--sf);border-radius:999px;padding:5px 14px;line-height:1.6}
+#app-sch .ag-rpanel .ag-ctl>.ag-rmeta{align-self:flex-end;background:none;padding:0;margin:0}
+#app-sch .ag-rrow{align-items:center}
+#app-sch .ag-rrow .ag-sel{flex:0 1 340px;min-width:200px;max-width:100%;background:#fff;color:#1c2619;border:1px solid color-mix(in srgb,#7fb069 38%,var(--sf));border-radius:12px;padding:9px 14px;font-size:15px;font-family:inherit}
+#app-sch .ag-rrow .ag-rlabel{align-self:center}
+</style>
+<script>
+/* 公開版: ステージ・ブキの選択肢が多い行はドロップダウンにする / タブ順の整理 / 背景画像(bg.jpg があれば) */
+(function(){
+var sv=document.getElementById('sview');
+function conv(){if(!sv)return;
+  sv.querySelectorAll('.ag-rrow').forEach(function(row){
+    if(row.dataset.sel)return;
+    var lb=row.querySelector('.ag-rlabel'),box=row.querySelector('.ag-pages');
+    if(!lb||!box||!/^(ステージ|ブキ)$/.test(lb.textContent.trim()))return;
+    var bs=[].slice.call(box.querySelectorAll('button'));if(bs.length<6)return;
+    row.dataset.sel='1';
+    var sel=document.createElement('select');sel.className='ag-sel';sel.setAttribute('aria-label',lb.textContent.trim()+'を選ぶ');
+    bs.forEach(function(b,i){var o=document.createElement('option');o.value=i;o.textContent=/^ステージ$/.test(lb.textContent.trim())?b.textContent.replace(/（[0-9]+枚）$/,''):b.textContent;if(b.classList.contains('on'))o.selected=true;sel.appendChild(o)});
+    sel.onchange=function(){bs[+sel.value].click()};
+    box.style.display='none';row.appendChild(sel)})}
+if(sv){new MutationObserver(conv).observe(sv,{childList:true,subtree:true});conv()}
+function order(){var sub=document.getElementById('ssub');if(!sub)return;
+  ['buki','rules','tachi','moji'].forEach(function(v){var b=sub.querySelector('button[data-v="'+v+'"]');if(b)sub.appendChild(b)})}
+window.addEventListener('load',function(){order();setTimeout(function(){order();var sub=document.getElementById('ssub'),f=sub&&sub.querySelector('button[data-v="buki"]');if(f&&!sub.querySelector('button.on'))f.click()},300)});
+setTimeout(function(){var R=document.documentElement;if(R.dataset.bg==='1')return;
+  var im=new Image();im.onload=function(){if(R.dataset.bg==='1')return;document.getElementById('bgimg').style.backgroundImage='url("bg.jpg")';R.dataset.bg='1'};im.src='bg.jpg'},1200);
 })();
 </script>
 </body>
